@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Artesanal - Panel de Administración</title>
+    <!-- Axios CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Estilos -->
+    <link rel="stylesheet" href="/style/style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header__logo">
+            <span>🛍️</span> Artesanías del Valle
+        </div>
+        <div class="header__status">
+            <span class="dot"></span> API conectada — localhost:3000
+        </div>
+    </header>
+
+    <!-- NAV PESTAÑAS -->
+    <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab nav-tab--active" data-section="productos">
+            📦 Productos <span class="badge" id="badgeProductos">0</span>
+        </button>
+        <button class="nav-tab" data-section="clientes">
+            👥 Clientes <span class="badge" id="badgeClientes">0</span>
+        </button>
+        <button class="nav-tab" data-section="ordenes">
+            📋 Órdenes <span class="badge" id="badgeOrdenes">0</span>
+        </button>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="main-container">
+
+        <!-- SECCIÓN PRODUCTOS -->
+        <section class="section section--active" id="seccionProductos">
+            <div class="panel">
+                <div class="card">
+                    <div class="card__title" id="tituloFormProducto">➕ Nuevo Producto</div>
+                    <div id="formProducto">
+                        <input type="hidden" id="prodId" value="">
+                        <div class="form-group">
+                            <label for="prodNombre">Nombre</label>
+                            <input type="text" id="prodNombre" required placeholder="Ej: Vela aromática de lavanda">
+                        </div>
+                        <div class="form-group">
+                            <label for="prodDescripcion">Descripción</label>
+                            <textarea id="prodDescripcion" required placeholder="Descripción del producto artesanal..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prodPrecio">Precio ($)</label>
+                                <input type="number" id="prodPrecio" required min="1" step="0.01" placeholder="1500">
+                            </div>
+                            <div class="form-group">
+                                <label for="prodStock">Stock</label>
+                                <input type="number" id="prodStock" required min="0" placeholder="20">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodCategoria">Categoría</label>
+                            <select id="prodCategoria" required>
+                                <option value="">Seleccionar categoría...</option>
+                                <option value="Velas">Velas</option>
+                                <option value="Cerámica">Cerámica</option>
+                                <option value="Textiles">Textiles</option>
+                                <option value="Joyería">Joyería</option>
+                                <option value="Cuero">Cuero</option>
+                                <option value="Madera">Madera</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn--primary" id="btnSubmitProducto" onclick="window._guardarProducto()">💾 Guardar Producto</button>
+                            <button type="button" class="btn btn--outline btn--sm" id="btnCancelarProd" style="display:none;" onclick="window._cancelarProducto()">Cancelar edición</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card__title">📋 Catálogo de Productos</div>
+                    <div class="list-container" id="listaProductos">
+                        <div class="empty-state">Cargando productos...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CLIENTES -->
+        <section class="section" id="seccionClientes">
+            <div class="panel">
+                <div class="card">
+                    <div class="card__title" id="tituloFormCliente">➕ Nuevo Cliente</div>
+                    <div id="formCliente">
+                        <input type="hidden" id="clienteId" value="">
+                        <div class="form-group">
+                            <label for="clienteNombre">Nombre completo</label>
+                            <input type="text" id="clienteNombre" required placeholder="Ej: Sofía Herrera">
+                        </div>
+                        <div class="form-group">
+                            <label for="clienteCorreo">Correo electrónico</label>
+                            <input type="email" id="clienteCorreo" required placeholder="sofia@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="clienteTelefono">Teléfono</label>
+                            <input type="text" id="clienteTelefono" required placeholder="381-555-0284">
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn--primary" id="btnSubmitCliente" onclick="window._guardarCliente()">💾 Guardar Cliente</button>
+                            <button type="button" class="btn btn--outline btn--sm" id="btnCancelarCliente" style="display:none;" onclick="window._cancelarCliente()">Cancelar edición</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card__title">👥 Clientes Registrados</div>
+                    <div class="list-container" id="listaClientes">
+                        <div class="empty-state">Cargando clientes...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN ÓRDENES -->
+        <section class="section" id="seccionOrdenes">
+            <div class="ordenes-layout">
+                <div class="cliente-selector" id="clienteSelector">
+                    <h3>🎯 Seleccionar Cliente</h3>
+                    <div id="listaClientesSelector">
+                        <div class="empty-state">Cargando clientes...</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card" style="margin-bottom:1.5rem;">
+                        <div class="card__title" id="tituloFormOrden">🛒 Nueva Orden</div>
+                        <div id="formOrden">
+                            <input type="hidden" id="ordenId" value="">
+                            <div id="formOrdenInner">
+                                <p class="empty-state" style="padding:0.5rem;">Seleccione un cliente para crear una orden.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__title">📋 Órdenes del Cliente</div>
+                        <div class="list-container" id="listaOrdenes">
+                            <div class="empty-state">Seleccione un cliente para ver sus órdenes.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    
+    <script src="/javascript/app.js"></script>
+    <script src="/javascript/cliente.js"></script>
+    <script src="/javascript/ordenes.js"></script>
+    <script src="/javascript/productos.js"></script>
+</body>
+</html>

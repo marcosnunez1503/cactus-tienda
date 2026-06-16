@@ -1,0 +1,131 @@
+{
+  "clientes": [
+    {
+      "nombre": "conty",
+      "correo": "conty@h",
+      "telefono": "3456789",
+      "id": "UO4DvKKNvCY"
+    },
+    {
+      "nombre": "sofia",
+      "correo": "sofia@h",
+      "telefono": "456789",
+      "id": "RQ8KKbr1xl0"
+    },
+    {
+      "nombre": "lourdes",
+      "correo": "corrr@jjjjj",
+      "telefono": "8887456783",
+      "id": "k1ecg95jr3k"
+    }
+  ],
+  "productos": [
+    {
+      "nombre": "vela",
+      "descripcion": "vela olor a lavanda",
+      "precio": 1500,
+      "stock": 0,
+      "categoria": "Velas",
+      "id": "9MziSss8iaU"
+    },
+    {
+      "nombre": "aceite",
+      "descripcion": "aceite corporal hidratador",
+      "precio": 3000,
+      "stock": 0,
+      "categoria": "Otros",
+      "id": "4cSUcLlSmA0"
+    },
+    {
+      "nombre": "jabon corporal",
+      "descripcion": "jabon a base de frutos rojos",
+      "precio": 2000,
+      "stock": 3,
+      "categoria": "Velas",
+      "id": "m-j_CNv-ds0"
+    },
+    {
+      "nombre": "collar",
+      "descripcion": "hhjjjj",
+      "precio": 6000,
+      "stock": 0,
+      "categoria": "Cerámica",
+      "id": "B6jM9zFLdjA"
+    }
+  ],
+  "ordenes": [
+    {
+      "clienteId": "UO4DvKKNvCY",
+      "productoId": "9MziSss8iaU",
+      "cantidad": 4,
+      "fecha": "15/6/2026",
+      "estado": "En preparación",
+      "id": "guzdaFUaZ4w"
+    },
+    {
+      "clienteId": "UO4DvKKNvCY",
+      "productoId": "m-j_CNv-ds0",
+      "cantidad": 3,
+      "fecha": "15/6/2026",
+      "estado": "Pendiente",
+      "id": "LkG9TOrFTNI"
+    },
+    {
+      "clienteId": "UO4DvKKNvCY",
+      "productoId": "B6jM9zFLdjA",
+      "cantidad": 7,
+      "fecha": "15/6/2026",
+      "estado": "Pendiente",
+      "id": "zoVP5xKYX7I"
+    },
+    {
+      "clienteId": "UO4DvKKNvCY",
+      "productoId": "4cSUcLlSmA0",
+      "cantidad": 3,
+      "fecha": "15/6/2026",
+      "estado": "Pendiente",
+      "id": "YdtZRw56KYY"
+    },
+    {
+      "clienteId": "UO4DvKKNvCY",
+      "productoId": "9MziSss8iaU",
+      "cantidad": 3,
+      "fecha": "15/6/2026",
+      "estado": "Pendiente",
+      "id": "DTwXaTgGI1Y"
+    },
+    {
+      "clienteId": "RQ8KKbr1xl0",
+      "productoId": "9MziSss8iaU",
+      "cantidad": 3,
+      "fecha": "15/6/2026",
+      "estado": "Pendiente",
+      "id": "PtSVUCtPV0s"
+    },
+    {
+      "clienteId": "RQ8KKbr1xl0",
+      "productoId": "4cSUcLlSmA0",
+      "cantidad": 2,
+      "fecha": "15/6/2026",
+      "estado": "Pendiente",
+      "id": "-ohPtyGqJow"
+    },
+    {
+      "clienteId": "k1ecg95jr3k",
+      "productoId": "m-j_CNv-ds0",
+      "cantidad": 4,
+      "fecha": "15/6/2026",
+      "estado": "Pendiente",
+      "id": "HMXV6TVWTs4"
+    },
+    {
+      "clienteId": "k1ecg95jr3k",
+      "productoId": "9MziSss8iaU",
+      "cantidad": 5,
+      "fecha": "15/6/2026",
+      "estado": "Pendiente",
+      "id": "s_16V03r7jQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
